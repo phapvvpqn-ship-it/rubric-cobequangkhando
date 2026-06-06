@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Tự Đánh Giá Kỹ Năng Kể Chuyện</title>
+    <!-- Tailwind CSS for modern design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #122c1e; /* Dark forest green to match Red Riding Hood theme */
+        }
+        .slide-container {
+            aspect-ratio: 16/9;
+            max-width: 1024px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 text-slate-800">
+
+    <!-- MAIN SLIDE CONTAINER (16:9 Aspect Ratio) -->
+    <div class="slide-container w-full bg-stone-100 rounded-3xl shadow-2xl overflow-hidden flex flex-col justify-between border-8 border-emerald-900 relative">
+        
+        <!-- HEADER BAR -->
+        <div class="bg-emerald-950 text-amber-100 px-8 py-4 flex justify-between items-center shadow-md">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">📝</span>
+                <h1 class="text-xl font-bold tracking-wide uppercase">PHIẾU TỰ ĐÁNH GIÁ KỸ NĂNG KỂ CHUYỆN</h1>
+            </div>
+            <div class="bg-red-800 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                BÀI HỌC CỦA EM
+            </div>
+        </div>
+
+        <!-- SLIDE CONTENT CONTAINER -->
+        <div class="flex-grow p-8 flex flex-col justify-center overflow-y-auto">
+            
+            <!-- PAGE 1: INTRO / COVER -->
+            <div id="page-1" class="slide-page flex flex-col md:flex-row gap-8 items-center h-full">
+                <div class="flex-1 space-y-4">
+                    <span class="bg-amber-200 text-amber-900 px-3 py-1 rounded-full text-xs font-bold uppercase">Công cụ tương tác lớp học</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-emerald-900 leading-tight">
+                        Tớ Tự Đánh Giá<br><span class="text-red-700">Kỹ Năng Kể Chuyện</span>
+                    </h2>
+                    <p class="text-slate-600 text-sm md:text-base">
+                        Sau khi hoàn thành thử thách <strong>"Kể lại câu chuyện Cô bé Quàng khăn đỏ theo đúng 5 sự kiện chính"</strong>, hãy tự đánh giá xem bản thân đã đạt được mấy sao nhé!
+                    </p>
+                    <button onclick="goToPage(2)" class="bg-red-600 hover:bg-red-700 active:scale-95 transition text-white font-bold px-6 py-3 rounded-xl shadow-lg flex items-center gap-2 text-base">
+                        <span>Bắt đầu tự chấm điểm</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex-1 flex justify-center relative">
+                    <!-- Cute SVG Illustration of Forest & Little Red -->
+                    <div class="w-64 h-64 bg-emerald-100 rounded-full flex items-center justify-center relative overflow-hidden shadow-inner border-4 border-emerald-800">
+                        <!-- Forest Trees (Background) -->
+                        <div class="absolute bottom-0 flex justify-around w-full opacity-30">
+                            <span class="text-5xl">🌲</span>
+                            <span class="text-6xl">🌲</span>
+                            <span class="text-5xl">🌲</span>
+                        </div>
+                        <!-- Little Red Riding Hood Emoji Character -->
+                        <div class="relative z-10 text-center">
+                            <span class="text-8xl block animate-bounce" style="animation-duration: 3s;">👧</span>
+                            <span class="bg-red-600 text-white font-bold text-xs px-2 py-0.5 rounded-full block mt-1 shadow">Cô bé Quàng Khăn Đỏ</span>
+                        </div>
+                        <!-- Wolf emoji peeking -->
+                        <span class="absolute top-12 right-6 text-4xl opacity-80 animate-pulse">🐺</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE 2: INTERACTIVE RUBRIC CHẤM ĐIỂM -->
+            <div id="page-2" class="slide-page hidden flex flex-col justify-between h-full">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    
+                    <!-- Left side: The Interactive Star Selectors -->
+                    <div class="md:col-span-7 space-y-5">
+                        <h3 class="text-xl font-bold text-emerald-900 border-b border-slate-200 pb-2 flex items-center gap-2">
+                            <span>⭐</span> Hãy tự chọn mức độ hoàn thành của em:
+                        </h3>
+
+                        <!-- Tiêu chí 1 -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm md:text-base">1. Đầy đủ 5 sự kiện chính</h4>
+                                <p class="text-xs text-slate-500">Kể đúng mạch truyện, không bỏ sót chi tiết cốt lõi</p>
+                            </div>
+                            <div class="flex gap-1" id="stars-criteria-1">
+                                <button onclick="setStars(1, 1)" class="star-btn text-3xl focus:outline-none transition hover:scale-110 text-slate-300">★</button>
+                                <button onclick="setStars(1, 2)" class="star-btn text-3xl focus:outline-none transition hover:scale-110 text-slate-300">★</button>
+                                <button onclick="setStars(1, 3)" class="star-btn text-3xl focus:outline-none transition hover:scale-110 text-slate-300">★</button>
+                            </div>
+                        </div>
+
+                        <!-- Tiêu chí 2 -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm md:text-base">2. Giọng kể & Diễn cảm</h4>
+                                <p class="text-xs text-slate-500">Giọng to, rõ ràng, có biểu cảm thay đổi theo nhân vật</p>
+                            </div>
+                            <div class="flex gap-1" id="stars-criteria-2">
+                                <button onclick="setStars(2, 1)" class="star-btn text-3xl focus:outline-none transition hover:scale-110 text-slate-300">★</button>
+                                <button onclick="setStars(2, 2)" class="star-btn text-3xl focus:outline-none transition hover:scale-110 text-slate-300">★</button>
+                                <button onclick="setStars(2, 3)" class="star-btn text-3xl focus:outline-none transition hover:scale-110 text-slate-300">★</button>
+                            </div>
+                        </div>
+
+                        <!-- Tiêu chí 3 -->
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm md:text-base">3. Phong thái tự tin</h4>
+                                <p class="text-xs text-slate-500">Mắt nhìn mọi người, cử chỉ tự nhiên, đứng thẳng</p>
+                            </div>
+                            <div class="flex gap-1" id="stars-criteria-3">
+                                <button onclick="setStars(3, 1)" class="star-btn text-3xl focus:outline-none transition hover:scale-110 text-slate-300">★</button>
+                                <button onclick="setStars(3, 2)" class="star-btn text-3xl focus:outline-none transition hover:scale-110 text-slate-300">★</button>
+                                <button onclick="setStars(3, 3)" class="star-btn text-3xl focus:outline-none transition hover:scale-110 text-slate-300">★</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right side: Live Score & Title Badge display -->
+                    <div class="md:col-span-5 bg-gradient-to-br from-emerald-900 to-emerald-950 text-white p-6 rounded-2xl text-center shadow-lg flex flex-col justify-between h-full py-8">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-emerald-300">Tổng điểm tích lũy</span>
+                            <div class="text-5xl font-black text-amber-300 my-2" id="total-stars-count">0 / 9 ⭐</div>
+                        </div>
+
+                        <div class="my-4 p-3 bg-emerald-800/50 rounded-xl border border-emerald-700">
+                            <span class="text-xs text-emerald-300 block mb-1">Danh hiệu đạt được</span>
+                            <span class="text-xl font-bold block text-amber-200" id="badge-title">Chưa chấm điểm</span>
+                            <span class="text-3xl block mt-2" id="badge-emoji">❔</span>
+                        </div>
+
+                        <button onclick="goToPage(3)" class="w-full bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold py-2 px-4 rounded-lg transition active:scale-95 text-sm">
+                            Xem chi tiết bảng tiêu chí 📋
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PAGE 3: DETAILED TABLE CRITERIA -->
+            <div id="page-3" class="slide-page hidden flex flex-col justify-between h-full">
+                <div class="overflow-x-auto">
+                    <h3 class="text-xl font-bold text-emerald-900 mb-3 flex items-center gap-2">
+                        <span>📋</span> Bảng Tra Cứu Tiêu Chí Chấm Sao
+                    </h3>
+                    <table class="w-full text-left text-sm border-collapse bg-white rounded-xl overflow-hidden shadow-sm">
+                        <thead class="bg-emerald-800 text-white text-xs uppercase">
+                            <tr>
+                                <th class="p-3 w-1/4">Tiêu chí</th>
+                                <th class="p-3 w-1/4 text-amber-300">⭐ (Cần cố gắng)</th>
+                                <th class="p-3 w-1/4 text-amber-300">⭐⭐ (Khá tốt)</th>
+                                <th class="p-3 w-1/4 text-amber-300">⭐⭐⭐ (Xuất sắc)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700">
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="p-3 font-bold text-emerald-950">Nội dung câu chuyện</td>
+                                <td class="p-3 text-xs">Kể được 1-2 sự kiện chính, còn ngập ngừng, quên cốt truyện.</td>
+                                <td class="p-3 text-xs">Kể được 3-4 sự kiện chính đúng trình tự, ít lỗi sai.</td>
+                                <td class="p-3 text-xs">Kể đủ và đúng cả 5 sự kiện chính mạch lạc, hấp dẫn.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="p-3 font-bold text-emerald-950">Giọng kể diễn cảm</td>
+                                <td class="p-3 text-xs">Nói nhỏ, khó nghe, tông giọng đều đều từ đầu đến cuối.</td>
+                                <td class="p-3 text-xs">Giọng to rõ ràng, có thay đổi giọng một vài chỗ phù hợp.</td>
+                                <td class="p-3 text-xs">Biểu cảm cực tốt, giả giọng chuẩn vai Cô bé, Sói, Bà ngoại.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition">
+                                <td class="p-3 font-bold text-emerald-950">Phong thái biểu diễn</td>
+                                <td class="p-3 text-xs">Ngại ngùng, cúi mặt xuống đất, tay chân thừa thãi.</td>
+                                <td class="p-3 text-xs">Tự tin, đứng thẳng lưng, thỉnh thoảng có nhìn khán giả.</td>
+                                <td class="p-3 text-xs">Vô cùng tự tin, sử dụng ngôn ngữ cơ thể, tương tác tốt.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="flex justify-end gap-3 mt-4">
+                    <button onclick="goToPage(2)" class="bg-slate-500 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded-lg transition text-sm">
+                        Quay lại bảng chấm điểm
+                    </button>
+                    <button onclick="goToPage(4)" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition text-sm">
+                        Xem phần thưởng 🎁
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAGE 4: AWARDS & TROPHY -->
+            <div id="page-4" class="slide-page hidden flex flex-col md:flex-row items-center gap-8 h-full">
+                <div class="flex-1 space-y-4">
+                    <h3 class="text-3xl font-extrabold text-red-700">🎁 Vinh Danh Phần Thưởng!</h3>
+                    <p class="text-slate-600 text-sm">Hãy cố gắng tích lũy thật nhiều ngôi sao để đạt được các mức danh hiệu cao quý của lớp học chúng ta nhé:</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 p-2 bg-amber-50 rounded-lg border border-amber-200">
+                            <span class="text-3xl">🏆</span>
+                            <div>
+                                <h4 class="font-bold text-amber-800 text-sm">DŨNG SĨ KỂ CHUYỆN (9 Sao)</h4>
+                                <p class="text-xs text-slate-500">Được tặng 1 huy hiệu đặc biệt & điểm cộng!</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-2 bg-slate-50 rounded-lg border border-slate-200">
+                            <span class="text-3xl">🥈</span>
+                            <div>
+                                <h4 class="font-bold text-slate-700 text-sm">NGƯỜI KỂ TRIỂN VỌNG (6 - 8 Sao)</h4>
+                                <p class="text-xs text-slate-500">Được tặng 1 sticker gấu hồng cực dễ thương!</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-2 bg-amber-50/50 rounded-lg border border-stone-200">
+                            <span class="text-3xl">🌱</span>
+                            <div>
+                                <h4 class="font-bold text-stone-700 text-sm">MẦM NON CỐ GẮNG (3 - 5 Sao)</h4>
+                                <p class="text-xs text-slate-500">Được cả lớp tuyên dương và tặng 1 tràng pháo tay!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 flex justify-center">
+                    <div class="bg-amber-100 p-8 rounded-2xl border-4 border-amber-400 text-center shadow-lg relative max-w-xs w-full">
+                        <div class="absolute -top-6 left-1/2 -translate-x-1/2 text-4xl">👑</div>
+                        <span class="text-7xl block animate-pulse">🏆</span>
+                        <h4 class="text-lg font-black text-amber-900 mt-4 uppercase">Cúp Danh Hiệu</h4>
+                        <p class="text-xs text-amber-800 mt-1">Dành tặng cho những bạn kể chuyện hay nhất hôm nay!</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER / NAVIGATION CONTROLS -->
+        <div class="bg-stone-200 px-8 py-4 flex justify-between items-center border-t border-stone-300">
+            <span class="text-xs text-slate-500 font-bold" id="page-indicator">Trang 1 / 4</span>
+            <div class="flex gap-2">
+                <button onclick="prevPage()" id="btn-prev" class="bg-stone-300 hover:bg-stone-400 text-slate-700 px-4 py-2 rounded-lg text-sm font-bold disabled:opacity-50 disabled:cursor-not-allowed">
+                    ⬅ Trang trước
+                </button>
+                <button onclick="nextPage()" id="btn-next" class="bg-emerald-800 hover:bg-emerald-950 text-white px-4 py-2 rounded-lg text-sm font-bold disabled:opacity-50 disabled:cursor-not-allowed">
+                    Trang sau ➡
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- AUDIO FOR REWARD OR INTERACTION (Option to add sound internally) -->
+    <script>
+        let currentPage = 1;
+        const totalPages = 4;
+        
+        // Track stars for 3 criteria: [criteria1, criteria2, criteria3]
+        let scores = [0, 0, 0];
+
+        function goToPage(pageNum) {
+            if (pageNum < 1 || pageNum > totalPages) return;
+            
+            // Hide all pages
+            document.querySelectorAll('.slide-page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show requested page
+            document.getElementById(`page-${pageNum}`).classList.remove('hidden');
+            currentPage = pageNum;
+            
+            // Update UI Controls
+            document.getElementById('page-indicator').innerText = `Trang ${currentPage} / ${totalPages}`;
+            document.getElementById('btn-prev').disabled = (currentPage === 1);
+            document.getElementById('btn-next').disabled = (currentPage === totalPages);
+        }
+
+        function nextPage() {
+            goToPage(currentPage + 1);
+        }
+
+        function prevPage() {
+            goToPage(currentPage - 1);
+        }
+
+        function setStars(criteriaId, starValue) {
+            // Save value to score array
+            scores[criteriaId - 1] = starValue;
+            
+            // Update active stars UI
+            const container = document.getElementById(`stars-criteria-${criteriaId}`);
+            const buttons = container.getElementsByClassName('star-btn');
+            
+            for (let i = 0; i < buttons.length; i++) {
+                if (i < starValue) {
+                    buttons[i].classList.remove('text-slate-300');
+                    buttons[i].classList.add('text-amber-400', 'scale-110');
+                } else {
+                    buttons[i].classList.remove('text-amber-400', 'scale-110');
+                    buttons[i].classList.add('text-slate-300');
+                }
+            }
+            
+            calculateScore();
+        }
+
+        function calculateScore() {
+            const total = scores[0] + scores[1] + scores[2];
+            document.getElementById('total-stars-count').innerText = `${total} / 9 ⭐`;
+            
+            let badgeTitle = "Chưa chấm điểm";
+            let badgeEmoji = "❔";
+            
+            if (total >= 9) {
+                badgeTitle = "Dũng Sĩ Kể Chuyện";
+                badgeEmoji = "🏆";
+            } else if (total >= 6) {
+                badgeTitle = "Người Kể Triển Vọng";
+                badgeEmoji = "🥈";
+            } else if (total >= 3) {
+                badgeTitle = "Mầm Non Cố Gắng";
+                badgeEmoji = "🌱";
+            } else if (total > 0) {
+                badgeTitle = "Hãy tiếp tục cố gắng nhé!";
+                badgeEmoji = "💪";
+            }
+            
+            document.getElementById('badge-title').innerText = badgeTitle;
+            document.getElementById('badge-emoji').innerText = badgeEmoji;
+        }
+
+        // Initialize view
+        goToPage(1);
+    </script>
+</body>
+</html>
